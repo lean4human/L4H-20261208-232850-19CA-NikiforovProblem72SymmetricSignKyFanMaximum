@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-232850-19CA-NikiforovProblem72SymmetricSignKyFanMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $n\\ge k\\ge 2$, determine the exact maximum of\n$$\\|A\\|_{*k}=\\sum_{i=1}^{k}\\sigma_i(A)$$\nover real symmetric $n\\times n$ matrices with every entry in $\\{-1,1\\}$. Here the singular values are in nonincreasing order and counted with multiplicity.\n\nThe Lean target uses the following algebraic candidate $C(n,k)$. Give each upper-triangular entry, including the diagonal, of an $(n-1)\\times(n-1)$ symmetric block an independent sign. For each assignment $b$, form $B_b$ by adjoining a first row and column of ones, and list the real roots $\\lambda_{b,1},\\ldots,\\lambda_{b,n}$ of its characteristic polynomial, with multiplicity. Form the polynomial\n$$\nP_{n,k}(t)=\n\\prod_b\\ \\prod_{\\substack{I\\subseteq\\{1,\\ldots,n\\}\\\\ |I|=k}}\\ \n\\prod_{\\varepsilon\\in\\{-1,1\\}^{I}}\n\\left(t-\\sum_{i\\in I}\\varepsilon_i\\lambda_{b,i}\\right).\n$$\nLet $C(n,k)$ be its largest real root. Prove that $\\|A\\|_{*k}\\le C(n,k)$ for every admissible $A$ and that some admissible matrix of order $n$ attains $C(n,k)$.",
+          "title": "Nikiforov’s Problem 7.2 on the maximum Ky Fan k-norm of symmetric sign matrices",
+          "value": "The exact value measures the largest sum of the leading singular values at each order. For k = n, reaching the Frobenius upper bound is equivalent to the existence of a symmetric Hadamard matrix of order n."
+        },
+        "zh": {
+          "statement": "对每一对满足 $n\\ge k\\ge 2$ 的整数，求\n$$\\|A\\|_{*k}=\\sum_{i=1}^{k}\\sigma_i(A)$$\n在所有元素属于 $\\{-1,1\\}$ 的 $n\\times n$ 实对称矩阵上的精确最大值。奇异值按非增序排列，并计入重数。\n\nLean 目标采用如下代数候选值 $C(n,k)$。为 $(n-1)\\times(n-1)$ 对称块的上三角元素（含对角线）独立指定符号。对每种赋值 $b$，在对称块之前添加全为 $1$ 的首行与首列，得到矩阵 $B_b$。将其特征多项式的实根按重数列为 $\\lambda_{b,1},\\ldots,\\lambda_{b,n}$。构造多项式\n$$\nP_{n,k}(t)=\n\\prod_b\\ \\prod_{\\substack{I\\subseteq\\{1,\\ldots,n\\}\\\\ |I|=k}}\\ \n\\prod_{\\varepsilon\\in\\{-1,1\\}^{I}}\n\\left(t-\\sum_{i\\in I}\\varepsilon_i\\lambda_{b,i}\\right).\n$$\n令 $C(n,k)$ 为它的最大实根。证明每个满足条件的 $A$ 都有 $\\|A\\|_{*k}\\le C(n,k)$，且存在同阶的满足条件的矩阵达到 $C(n,k)$。",
+          "title": "Nikiforov 问题 7.2 的对称符号矩阵最大 Ky Fan k-范数",
+          "value": "精确值刻画给定阶数下前若干个奇异值之和能达到多大。当 k = n 时，达到 Frobenius 范数给出的上界等价于存在 n 阶对称 Hadamard 矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vladimir Nikiforov"
+        ],
+        "locator": "arXiv:1502.00359v1, §7, Problem 7.2, p. 29. The class U_n is defined in §2.3, p. 7.",
+        "path": "README.md",
+        "prior_credit": "Nikiforov states bounds immediately after Problem 7.2. His earlier Theorems 11–12 in arXiv:1007.3949v2 and his survey Theorem 3.3 and Corollary 3.4 give the upper bound n√k and its equality criterion for sign matrices. Proposition 2.14 and properties (3) and (5) of S_k in the source imply equality whenever a symmetric Hadamard matrix of order k exists and n is a multiple of k. Corollary 2.19 rules out equality for odd nonsquare k. The algebraic candidate in the Lean target is an explicit reformulation for this entry.",
+        "revision": "c9082443278132bfdcd7f8919fce862c898ce4c7",
+        "sha256": "de917b1243cd2fb62c9637cb8fa70b931c8671b4a90240bba457d291e9a1c655"
+      },
+      "state": "preparing",
+      "target_digest": "84f5c911213560d1eda8b2199394d8b93a43d5e3bcb04304db5fbdf49ecd3888"
+    }
+  }
 }
