@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $n\\ge k\\ge 2$",
+      "id": "parameters",
+      "lean_fragment": "∀ n k : ℕ, 2 ≤ k → k ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "over real symmetric $n\\times n$ matrices with every entry in $\\{-1,1\\}$.",
+      "id": "matrix-domain",
+      "lean_fragment": "A.IsSymm ∧ ∀ i j, A i j = 1 ∨ A i j = -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here the singular values are in nonincreasing order and counted with multiplicity.",
+      "id": "ky-fan-sum",
+      "lean_fragment": "∑ i : Fin k, (Matrix.toEuclideanLin A).singularValues (i : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C(n,k)$ be its largest real root.",
+      "id": "algebraic-candidate",
+      "lean_fragment": "sSup {x : ℝ | p.eval x = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $\\|A\\|_{*k}\\le C(n,k)$ for every admissible $A$",
+      "id": "upper-bound",
+      "lean_fragment": "NikiforovSignKyFan.kyFan k A ≤ NikiforovSignKyFan.candidate n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "some admissible matrix of order $n$ attains $C(n,k)$.",
+      "id": "attainment",
+      "lean_fragment": "NikiforovSignKyFan.kyFan k A = NikiforovSignKyFan.candidate n k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c9082443278132bfdcd7f8919fce862c898ce4c7",
+  "reading": {
+    "en": {
+      "contribution": "Problem 7.2 asks for the exact maximum at each allowed order and index. The manuscript gives an explicit algebraic candidate and requires the upper bound and an attaining matrix.",
+      "credit": "Vladimir Nikiforov posed Problem 7.2 in Extrema of graph eigenvalues, arXiv:1502.00359v1, 2 February 2015, §7, p. 29. Nikiforov’s cited earlier paper and later survey establish the Frobenius bound and its equality criterion. The algebraic candidate was supplied for this publication.",
+      "motivation": "The largest Ky Fan k-norm measures how much singular value mass the first k positions can carry in a symmetric sign matrix of fixed order.",
+      "statement": "For every pair of integers $n\\ge k\\ge 2$, determine the exact maximum of\n$$\\|A\\|_{*k}=\\sum_{i=1}^{k}\\sigma_i(A)$$\nover real symmetric $n\\times n$ matrices with every entry in $\\{-1,1\\}$. Here the singular values are in nonincreasing order and counted with multiplicity.\n\nThe Lean target uses the following algebraic candidate $C(n,k)$. Give each upper-triangular entry, including the diagonal, of an $(n-1)\\times(n-1)$ symmetric block an independent sign. For each assignment $b$, form $B_b$ by adjoining a first row and column of ones, and list the real roots $\\lambda_{b,1},\\ldots,\\lambda_{b,n}$ of its characteristic polynomial, with multiplicity. Form the polynomial\n$$\nP_{n,k}(t)=\n\\prod_b\\ \\prod_{\\substack{I\\subseteq\\{1,\\ldots,n\\}\\\\ |I|=k}}\\ \n\\prod_{\\varepsilon\\in\\{-1,1\\}^{I}}\n\\left(t-\\sum_{i\\in I}\\varepsilon_i\\lambda_{b,i}\\right).\n$$\nLet $C(n,k)$ be its largest real root. Prove that $\\|A\\|_{*k}\\le C(n,k)$ for every admissible $A$ and that some admissible matrix of order $n$ attains $C(n,k)$.",
+      "title": "Nikiforov’s Problem 7.2 on the maximum Ky Fan k-norm of symmetric sign matrices"
+    },
+    "zh": {
+      "contribution": "原问题对每组阶数与指标求精确最大值。题面给出明确的代数候选值，并要求证明它是上界且能取等。",
+      "credit": "Vladimir Nikiforov 于 2015 年 2 月 2 日在《Extrema of graph eigenvalues》arXiv:1502.00359v1 第 7 节第 29 页提出问题 7.2。所引早期论文及后续综述给出 Frobenius 上界和等号判据。代数候选式由本条目给出。",
+      "motivation": "在固定阶数的实对称符号矩阵中，最大 Ky Fan k-范数刻画前 k 个奇异值之和能达到多大。",
+      "statement": "对每一对满足 $n\\ge k\\ge 2$ 的整数，求\n$$\\|A\\|_{*k}=\\sum_{i=1}^{k}\\sigma_i(A)$$\n在所有元素属于 $\\{-1,1\\}$ 的 $n\\times n$ 实对称矩阵上的精确最大值。奇异值按非增序排列，并计入重数。\n\nLean 目标采用如下代数候选值 $C(n,k)$。为 $(n-1)\\times(n-1)$ 对称块的上三角元素（含对角线）独立指定符号。对每种赋值 $b$，在对称块之前添加全为 $1$ 的首行与首列，得到矩阵 $B_b$。将其特征多项式的实根按重数列为 $\\lambda_{b,1},\\ldots,\\lambda_{b,n}$。构造多项式\n$$\nP_{n,k}(t)=\n\\prod_b\\ \\prod_{\\substack{I\\subseteq\\{1,\\ldots,n\\}\\\\ |I|=k}}\\ \n\\prod_{\\varepsilon\\in\\{-1,1\\}^{I}}\n\\left(t-\\sum_{i\\in I}\\varepsilon_i\\lambda_{b,i}\\right).\n$$\n令 $C(n,k)$ 为它的最大实根。证明每个满足条件的 $A$ 都有 $\\|A\\|_{*k}\\le C(n,k)$，且存在同阶的满足条件的矩阵达到 $C(n,k)$。",
+      "title": "Nikiforov 问题 7.2 的对称符号矩阵最大 Ky Fan k-范数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-232850-19CA-NikiforovProblem72SymmetricSignKyFanMaximum",
+  "review_scope": {
+    "boundary_cases": "The target includes n = k = 2 and k = n, matrices with either diagonal sign, and spectra with repeated or zero roots. At n = k = 2 the two masks give maximum 2√2.",
+    "correspondence": {
+      "conclusion": "For each allowed pair the specified value bounds all admissible norms and an admissible matrix attains it.",
+      "correspondence": "The English and Chinese statements agree with the Lean matrix type, entry constraints, zero-based sum, algebraic candidate, upper bound, and attainment. The first-row normalization and signed spectral sums justify the expression for the requested maximum.",
+      "definitions": "Section 2.3 defines U_n as all real symmetric sign matrices of order n, with both signs allowed on the diagonal. Section 4 sums the k largest singular values, with multiplicity.",
+      "hypotheses": "n and k are integers satisfying n ≥ k ≥ 2. The matrices are real, symmetric, and each entry equals 1 or −1.",
+      "reviewer": "site-review-vKpyPey7uoZ9nbar1w-Ek82-AvuCC0d-DNGZwJUwTEg",
+      "scope": "Problem 7.1 concerns single eigenvalues or singular values. Problem 2.16 and Question 2.20 concern equality at the Frobenius bound at some order. Conjectures 4.2 and 4.7 involve graph adjacency matrices and asymptotic limits.",
+      "source_statement": "Vladimir Nikiforov, Extrema of graph eigenvalues, arXiv:1502.00359v1, §7, Problem 7.2, p. 29, asks for the maximum Ky Fan k-norm on U_n for k ≥ 2."
+    },
+    "dependencies": "The exact frozen Target.lean compiles under Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Its candidate uses polynomial roots, list sublists, finite products and the real supremum. The spectral correspondence was verified as a written argument.",
+    "domains": "Natural numbers n and k, Fin n × Fin n real matrices, and integer sign masks whose characteristic polynomials are mapped to ℝ.",
+    "nonvacuity": "The all-ones matrix is admissible for every allowed n. Each real symmetric normalized mask splits its degree-n characteristic polynomial over ℝ. At least one mask and one k-position choice exist, so a finite root set attains its supremum.",
+    "preparer": "site-publication-c9082443278132bfdcd7f8919fce862c898ce4c7",
+    "reviewer": "site-review-vKpyPey7uoZ9nbar1w-Ek82-AvuCC0d-DNGZwJUwTEg",
+    "source_sha256": "de917b1243cd2fb62c9637cb8fa70b931c8671b4a90240bba457d291e9a1c655",
+    "target_digest": "84f5c911213560d1eda8b2199394d8b93a43d5e3bcb04304db5fbdf49ecd3888"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Nikiforov"
+    ],
+    "locator": "arXiv:1502.00359v1, §7, Problem 7.2, p. 29. The class U_n is defined in §2.3, p. 7.",
+    "path": "README.md",
+    "prior_credit": "Nikiforov states bounds immediately after Problem 7.2. His earlier Theorems 11–12 in arXiv:1007.3949v2 and his survey Theorem 3.3 and Corollary 3.4 give the upper bound n√k and its equality criterion for sign matrices. Proposition 2.14 and properties (3) and (5) of S_k in the source imply equality whenever a symmetric Hadamard matrix of order k exists and n is a multiple of k. Corollary 2.19 rules out equality for odd nonsquare k. The algebraic candidate in the Lean target is an explicit reformulation for this entry.",
+    "revision": "c9082443278132bfdcd7f8919fce862c898ce4c7",
+    "sha256": "de917b1243cd2fb62c9637cb8fa70b931c8671b4a90240bba457d291e9a1c655"
+  },
+  "source_digest": "de917b1243cd2fb62c9637cb8fa70b931c8671b4a90240bba457d291e9a1c655",
+  "sources": {
+    "README.md": {
+      "sha256": "de917b1243cd2fb62c9637cb8fa70b931c8671b4a90240bba457d291e9a1c655"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Analysis.InnerProductSpace.SingularValues\nimport Mathlib.Data.List.Sublists\nimport Mathlib.Data.Multiset.Sort\nimport Mathlib.LinearAlgebra.Matrix.Charpoly.Basic\nimport Mathlib.LinearAlgebra.Matrix.Symmetric\nimport Mathlib.Algebra.Polynomial.Roots\n\nopen scoped BigOperators\n\n/-- The admissible real symmetric sign matrices, with both signs allowed on the diagonal. -/\ndef NikiforovSignKyFan.admissible {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  A.IsSymm ∧ ∀ i j, A i j = 1 ∨ A i j = -1\n\n/-- Singular values are zero-indexed and counted with multiplicity. -/\nnoncomputable def NikiforovSignKyFan.kyFan {n : ℕ} (k : ℕ)\n    (A : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n  ∑ i : Fin k, (Matrix.toEuclideanLin A).singularValues (i : ℕ)\n\n/-- The upper triangle of the block after removing the first row and column. -/\nabbrev NikiforovSignKyFan.UpperTriangle (m : ℕ) :=\n  {p : Fin m × Fin m // p.1 ≤ p.2}\n\n/-- The integer matrix with all ones in its first row and column and sign bits in its block. -/\ndef NikiforovSignKyFan.normalizedMatrix (m : ℕ) (bits : UpperTriangle m → Bool) :\n    Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ :=\n  fun i j => Fin.cases 1 (fun a => Fin.cases 1 (fun b =>\n    if bits ⟨(min a b, max a b), (min_le_left a b).trans (le_max_left a b)⟩\n    then 1 else -1) j) i\n\n/-- All sums obtained by independently giving either sign to each list entry. -/\ndef NikiforovSignKyFan.signedSums : List ℝ → List ℝ\n  | [] => [0]\n  | x :: xs => (signedSums xs).flatMap fun s => [x + s, -x + s]\n\n/-- For a sign mask, form one linear factor for each signed sum over k root positions. -/\nnoncomputable def NikiforovSignKyFan.maskPolynomial (m k : ℕ)\n    (bits : UpperTriangle m → Bool) : Polynomial ℝ := by\n  classical\n  exact let roots := ((normalizedMatrix m bits).charpoly.map (Int.castRingHom ℝ)).roots.sort\n    (roots.sublistsLen k).flatMap signedSums\n      |>.map (fun s => Polynomial.X - Polynomial.C s)\n      |>.prod\n\n/-- A finite algebraic candidate evaluated from sign bits and polynomial roots. -/\nnoncomputable def NikiforovSignKyFan.candidate (n k : ℕ) : ℝ := by\n  classical\n  exact let m := n - 1\n    let p : Polynomial ℝ := ∏ bits : UpperTriangle m → Bool, maskPolynomial m k bits\n    sSup {x : ℝ | p.eval x = 0}\n\n/-- Nikiforov, arXiv:1502.00359v1, §7, Problem 7.2, in exact algebraic form. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 2 ≤ k → k ≤ n →\n    (∀ A : Matrix (Fin n) (Fin n) ℝ, NikiforovSignKyFan.admissible A →\n      NikiforovSignKyFan.kyFan k A ≤ NikiforovSignKyFan.candidate n k) ∧\n    (∃ A : Matrix (Fin n) (Fin n) ℝ, NikiforovSignKyFan.admissible A ∧\n      NikiforovSignKyFan.kyFan k A = NikiforovSignKyFan.candidate n k)\n",
+    "state": "preparing",
+    "target_digest": "84f5c911213560d1eda8b2199394d8b93a43d5e3bcb04304db5fbdf49ecd3888"
+  },
+  "target_id": "proposition"
+}

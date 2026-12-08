@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Includes k = n and starts at n = k = 2.",
+      "clause": "parameters",
+      "conclusion": "Each allowed pair gets its own maximum.",
+      "definitions": "The integer range in the manuscript is contained in the naturals.",
+      "dependencies": "Lean models both positive integer indices with Nat. Fin n indexes the rows and columns, and Fin k indexes the norm sum.",
+      "hypotheses": "The order and Ky Fan index range independently subject to the two inequalities.",
+      "nonvacuity": "The pair (2,2) lies in the domain.",
+      "quantifiers": "Universal over every pair of natural numbers satisfying 2 ≤ k ≤ n.",
+      "scope_and_credit": "§7 Problem 7.2 with the indexing convention used at §4, equation (12).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both possible signs at entry (0,0) are included.",
+      "clause": "matrix-domain",
+      "conclusion": "The bound and its witness both use exactly U_n.",
+      "definitions": "Matrix (Fin n) (Fin n) ℝ and IsSymm model the class U_n.",
+      "dependencies": "Mathlib Matrix.IsSymm is transpose equality, and Fin n supplies every ordered pair of row and column indices for the entry predicate.",
+      "hypotheses": "Every entry has either sign. The diagonal indices are included.",
+      "nonvacuity": "The all-ones matrix is admissible for every allowed n.",
+      "quantifiers": "Every admissible n × n real matrix and every pair of entry indices.",
+      "scope_and_credit": "Nikiforov §2.3, p. 7, defines U_n. §7 uses that class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = n it is the sum of all n singular values. Zero singular values contribute zero.",
+      "clause": "ky-fan-sum",
+      "conclusion": "The sum is the manuscript’s Ky Fan k-norm.",
+      "definitions": "Mathlib gives the decreasing singular values of the Euclidean linear map associated to A.",
+      "dependencies": "Mathlib Matrix.toEuclideanLin and LinearMap.singularValues, with LinearMap.singularValues_antitone.",
+      "hypotheses": "The bound k ≤ n retains the first k matrix positions.",
+      "nonvacuity": "For n = k = 2 the symmetric Hadamard matrix has two singular values equal to √2.",
+      "quantifiers": "The sum has k terms, at indices 0 through k−1.",
+      "scope_and_credit": "§4 defines the Ky Fan norm with the k largest singular values. §7 uses the same notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = n all positions are used. Repeated root values retain their distinct positions.",
+      "clause": "algebraic-candidate",
+      "conclusion": "The finite nonempty root set has a largest element, which is its supremum.",
+      "definitions": "The mapped characteristic polynomial has n real roots with multiplicity. Sorted root positions are enumerated by List.sublistsLen. The signed sums are exactly the roots of the product of the corresponding linear factors.",
+      "dependencies": "Mathlib characteristic polynomials, polynomial roots with multiplicity, finite products, list sublists, and real sSup.",
+      "hypotheses": "The order satisfies n ≥ k ≥ 2. Setting m = n−1 therefore gives m+1 = n.",
+      "nonvacuity": "The all-ones sign mask supplies n root positions and at least one signed sum.",
+      "quantifiers": "All sign masks and all choices of k distinct root positions with every independent sign assignment.",
+      "scope_and_credit": "The product formula is the publication’s algebraic reformulation of Problem 7.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If A₀₀ = −1, the scalar multiplication makes that entry positive. A zero root admits either sign.",
+      "clause": "upper-bound",
+      "conclusion": "Choosing the k roots with largest absolute values and the corresponding signs realizes the Ky Fan sum as a root, so the largest root bounds it.",
+      "definitions": "Multiplying by A₀₀ and conjugating by the diagonal matrix of its resulting first row normalizes A. This preserves singular values and produces a sign-mask matrix.",
+      "dependencies": "Orthogonal sign transformations preserve singular values. The real spectral theorem identifies singular values with absolute eigenvalues for symmetric matrices.",
+      "hypotheses": "Symmetry fixes the first column once the first row is normalized. Every sign entry squares to one.",
+      "nonvacuity": "Every admissible matrix produces a mask and a signed sum.",
+      "quantifiers": "For every allowed pair and every admissible A.",
+      "scope_and_credit": "The manuscript’s universal bound is the upper-bound part of determining the exact maximum in Problem 7.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = k = 2 the two normalized matrices have signed-sum maxima 2 and 2√2.",
+      "clause": "attainment",
+      "conclusion": "The universal upper bound forces the generating matrix to attain the candidate.",
+      "definitions": "A mask producing the largest root has a Ky Fan sum at least that signed sum, by the triangle inequality and selection of the k largest absolute eigenvalues.",
+      "dependencies": "Real spectral theorem and finite maximum of a nonempty set of roots.",
+      "hypotheses": "The product has finitely many signed-sum roots and at least one. Each generating mask gives an admissible real matrix.",
+      "nonvacuity": "The maximizing factor belongs to an actual sign mask of order n.",
+      "quantifiers": "For each allowed pair there exists an admissible matrix of that order.",
+      "scope_and_credit": "Attainment at each order completes the exact finite maximum requested in Problem 7.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f9eb14af3220b439daf19e362e73ecc10afa1076fcfa17370543aa54d30504a6",
+  "repository": "lean4human/L4H-20261208-232850-19CA-NikiforovProblem72SymmetricSignKyFanMaximum",
+  "reviewer_operation": "site-review-vKpyPey7uoZ9nbar1w-Ek82-AvuCC0d-DNGZwJUwTEg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the fixed arXiv version, the frozen README and the formal Target.lean at the review commit. The manuscript preserves the author's problem number, all pairs n ≥ k ≥ 2, the full real symmetric sign class U_n and the sum of the k largest singular values with multiplicity. For A admissible set c = A₀₀ and use B = D(cA)D with Dᵢᵢ = (cA)₀ᵢ. The matrix B has first row and column ones and preserves all singular values. The bottom block is represented by a mask, and every mask gives an admissible matrix. For a normalized matrix the characteristic roots are real and their absolute values, sorted in decreasing order, are the singular values. Taking the k largest absolute values gives a signed sum equal to its Ky Fan norm. Every signed k-position sum is bounded by that norm. The polynomial roots are precisely the finite nonempty collection of signed sums, because the factors are monic linear polynomials over ℝ. Thus the largest root is a universal upper bound and the mask generating it yields equality. This checks the frozen target mathematically. The local Lean check compiles the frozen proposition. The fixed upstream graph-gap and rank-six declarations concern adjacent questions. A complete Lean proof against this frozen target remains pending.",
+  "source_digest": "de917b1243cd2fb62c9637cb8fa70b931c8671b4a90240bba457d291e9a1c655",
+  "target_id": "proposition"
+}

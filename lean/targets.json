@@ -24,6 +24,30 @@
           "value": "精确值刻画给定阶数下前若干个奇异值之和能达到多大。当 k = n 时，达到 Frobenius 范数给出的上界等价于存在 n 阶对称 Hadamard 矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes n = k = 2 and k = n, matrices with either diagonal sign, and spectra with repeated or zero roots. At n = k = 2 the two masks give maximum 2√2.",
+        "correspondence": {
+          "conclusion": "For each allowed pair the specified value bounds all admissible norms and an admissible matrix attains it.",
+          "correspondence": "The English and Chinese statements agree with the Lean matrix type, entry constraints, zero-based sum, algebraic candidate, upper bound, and attainment. The first-row normalization and signed spectral sums justify the expression for the requested maximum.",
+          "definitions": "Section 2.3 defines U_n as all real symmetric sign matrices of order n, with both signs allowed on the diagonal. Section 4 sums the k largest singular values, with multiplicity.",
+          "hypotheses": "n and k are integers satisfying n ≥ k ≥ 2. The matrices are real, symmetric, and each entry equals 1 or −1.",
+          "reviewer": "site-review-vKpyPey7uoZ9nbar1w-Ek82-AvuCC0d-DNGZwJUwTEg",
+          "scope": "Problem 7.1 concerns single eigenvalues or singular values. Problem 2.16 and Question 2.20 concern equality at the Frobenius bound at some order. Conjectures 4.2 and 4.7 involve graph adjacency matrices and asymptotic limits.",
+          "source_statement": "Vladimir Nikiforov, Extrema of graph eigenvalues, arXiv:1502.00359v1, §7, Problem 7.2, p. 29, asks for the maximum Ky Fan k-norm on U_n for k ≥ 2."
+        },
+        "dependencies": "The exact frozen Target.lean compiles under Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Its candidate uses polynomial roots, list sublists, finite products and the real supremum. The spectral correspondence was verified as a written argument.",
+        "domains": "Natural numbers n and k, Fin n × Fin n real matrices, and integer sign masks whose characteristic polynomials are mapped to ℝ.",
+        "evidence": {
+          "audit_sha256": "2340ab896bcd89518b9660bee41450531405674b753caef1380f9c03996ed032",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f9eb14af3220b439daf19e362e73ecc10afa1076fcfa17370543aa54d30504a6"
+        },
+        "nonvacuity": "The all-ones matrix is admissible for every allowed n. Each real symmetric normalized mask splits its degree-n characteristic polynomial over ℝ. At least one mask and one k-position choice exist, so a finite root set attains its supremum.",
+        "preparer": "site-publication-c9082443278132bfdcd7f8919fce862c898ce4c7",
+        "reviewer": "site-review-vKpyPey7uoZ9nbar1w-Ek82-AvuCC0d-DNGZwJUwTEg",
+        "source_sha256": "de917b1243cd2fb62c9637cb8fa70b931c8671b4a90240bba457d291e9a1c655",
+        "target_digest": "84f5c911213560d1eda8b2199394d8b93a43d5e3bcb04304db5fbdf49ecd3888"
+      },
       "source": {
         "authors": [
           "Vladimir Nikiforov"
@@ -34,7 +58,7 @@
         "revision": "c9082443278132bfdcd7f8919fce862c898ce4c7",
         "sha256": "de917b1243cd2fb62c9637cb8fa70b931c8671b4a90240bba457d291e9a1c655"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "84f5c911213560d1eda8b2199394d8b93a43d5e3bcb04304db5fbdf49ecd3888"
     }
   }
